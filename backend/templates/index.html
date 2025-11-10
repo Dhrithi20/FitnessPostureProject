@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness & Posture Corrector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🏋️‍♀️ Fitness & Posture Corrector</h1>
+      <form method="POST" action="/upload" enctype="multipart/form-data">
+        <label>Upload your gym/posture photo:</label>
+        <input type="file" name="image" accept="image/*" required />
+
+        <label>Select your fitness goal:</label>
+        <select name="goal">
+          <option value="general">General Fitness</option>
+          <option value="weight loss">Weight Loss</option>
+          <option value="muscle gain">Muscle Gain</option>
+        </select>
+
+        <button type="submit">Analyze Posture</button>
+      </form>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %} {% if status %}
+      <div class="result">
+        <h2>{{ status }}</h2>
+        <ul>
+          {% for msg in feedback %}
+          <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+        {% if image_file %}
+        <img
+          src="{{ image_file }}"
+          alt="Posture Analysis"
+          class="result-image"
+        />
+        {% endif %}
+      </div>
+
+      <div class="recommendations">
+        <h3>🏃 Fitness Recommendations</h3>
+        <ul>
+          {% for f in fitness %}
+          <li>{{ f }}</li>
+          {% endfor %}
+        </ul>
+
+        <h3>🥗 Diet Recommendations</h3>
+        <ul>
+          {% for d in diet %}
+          <li>{{ d }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
